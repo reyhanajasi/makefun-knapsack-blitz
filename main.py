@@ -34,7 +34,13 @@ def lane_bits(limit):
 
 
 def dp_capacity(items, capacity, total_value):
-    """Max value with weight <= capacity; one lane per capacity."""
+    """Max value with weight <= capacity; one lane per capacity.
+
+    Invariant: every lane value stays below the guard bit
+    (lane_bits(total_value) guarantees 2**(width-1) > total_value),
+    so the parallel add and the guard-bit subtraction never carry
+    or borrow across lanes.
+    """
     width = lane_bits(total_value)
     lanes = capacity + 1
     ones = int.from_bytes(
